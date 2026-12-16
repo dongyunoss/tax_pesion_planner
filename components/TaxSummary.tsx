@@ -1,6 +1,6 @@
 'use client';
 
-import { TaxResult } from '@/lib/taxCalculator';
+import { TaxResult, getMarginalTaxRate } from '@/lib/taxCalculator';
 import { PieChart, Pie, Cell, Tooltip, ResponsiveContainer, Legend } from 'recharts';
 
 interface Props {
@@ -49,9 +49,9 @@ export default function TaxSummary({ result }: Props) {
           color="from-blue-500 to-blue-600"
         />
         <StatCard
-          label="실효세율"
+          label="실효부담율"
           value={`${(result.effectiveTaxRate * 100).toFixed(1)}%`}
-          sub="전체 소득 기준"
+          sub="세금+4대보험 포함"
           color="from-red-500 to-red-600"
         />
         <StatCard
@@ -121,7 +121,7 @@ export default function TaxSummary({ result }: Props) {
               <p className="font-semibold text-red-700">⚠ 금융소득 종합과세 대상</p>
               <p className="text-red-600 leading-relaxed">
                 금융소득 {fmt(result.financialIncome)}이 연 2,000만원을 초과하여 근로소득과 합산 과세됩니다.
-                초과분 {fmt(result.financialIncome - 20000000)}은 최고 {(result.effectiveTaxRate * 100).toFixed(1)}% 세율이 적용될 수 있습니다.
+                초과분 {fmt(result.financialIncome - 20000000)}에는 한계세율 {(getMarginalTaxRate(result.taxableIncome) * 100).toFixed(1)}%(지방세 포함)가 적용됩니다.
               </p>
             </div>
           )}

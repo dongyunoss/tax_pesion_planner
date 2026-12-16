@@ -68,7 +68,7 @@ export default function Home() {
           <div className="mt-5 grid grid-cols-2 md:grid-cols-4 gap-3">
             {[
               { label: '월 소득', value: fmt(input.monthlyIncome) },
-              { label: '실효세율', value: `${(taxResult.effectiveTaxRate * 100).toFixed(1)}%` },
+              { label: '실효부담율', value: `${(taxResult.effectiveTaxRate * 100).toFixed(1)}%` },
               { label: '최대 절세액', value: `${fmt(totalSaving)}/년` },
               { label: '예상 월 연금', value: fmt(pensionStrategy.expectedMonthlyPension + 800000) },
             ].map(stat => (

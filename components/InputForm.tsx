@@ -17,7 +17,9 @@ function MoneyInput({
   const [raw, setRaw] = useState('');
   const [focused, setFocused] = useState(false);
 
-  const display = focused ? raw : (value > 0 ? value.toLocaleString() : '');
+  // 화면에는 만원 단위로 보여주고, 내부 값은 원 단위로 유지
+  const manWon = value > 0 ? Math.round(value / 10000) : 0;
+  const display = focused ? raw : (manWon > 0 ? manWon.toLocaleString() : '');
 
   return (
     <div className="space-y-1.5">
@@ -30,18 +32,19 @@ function MoneyInput({
           placeholder={placeholder ?? '0'}
           onFocus={() => {
             setFocused(true);
-            setRaw(value > 0 ? String(value) : '');
+            setRaw(manWon > 0 ? String(manWon) : '');
           }}
           onChange={e => {
             const digits = e.target.value.replace(/[^0-9]/g, '');
             setRaw(digits);
-            onChange(digits === '' ? 0 : Number(digits));
+            onChange(digits === '' ? 0 : Number(digits) * 10000);
           }}
           onBlur={() => setFocused(false)}
-          className="w-full px-3 py-2.5 pr-8 text-sm border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all text-right"
+          className="w-full px-3 py-2.5 pr-12 text-sm border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all text-right"
         />
-        <span className="absolute right-3 top-1/2 -translate-y-1/2 text-xs text-slate-400">원</span>
+        <span className="absolute right-3 top-1/2 -translate-y-1/2 text-xs text-slate-400">만원</span>
       </div>
+      {value > 0 && <p className="text-xs text-slate-400 text-right">{value.toLocaleString()}원</p>}
       {hint && <p className="text-xs text-slate-500">{hint}</p>}
     </div>
   );
@@ -115,25 +118,25 @@ export default function InputForm({ input, onChange }: Props) {
           value={input.monthlyIncome}
           onChange={v => update('monthlyIncome', v)}
           hint={input.monthlyIncome > 0 ? `연 소득: ${(input.monthlyIncome * 12).toLocaleString()}원` : undefined}
-          placeholder="예: 4000000"
+          placeholder="예: 400"
         />
         <MoneyInput
           label="월 생활비"
           value={input.monthlyExpenses}
           onChange={v => update('monthlyExpenses', v)}
-          placeholder="예: 2000000"
+          placeholder="예: 200"
         />
         <MoneyInput
           label="월 저축 가능액"
           value={input.monthlySavings}
           onChange={v => update('monthlySavings', v)}
-          placeholder="예: 500000"
+          placeholder="예: 50"
         />
         <MoneyInput
           label="현재 월 연금 납입액"
           value={input.existingPension}
           onChange={v => update('existingPension', v)}
-          placeholder="예: 100000"
+          placeholder="예: 10"
         />
       </div>
 
@@ -158,14 +161,14 @@ export default function InputForm({ input, onChange }: Props) {
           value={input.annualInterestIncome || 0}
           onChange={v => update('annualInterestIncome', v)}
           hint="예금·채권 이자 등"
-          placeholder="예: 5000000"
+          placeholder="예: 500"
         />
         <MoneyInput
           label="연간 배당소득"
           value={input.annualDividendIncome || 0}
           onChange={v => update('annualDividendIncome', v)}
           hint="주식 배당금, 펀드 분배금 등"
-          placeholder="예: 3000000"
+          placeholder="예: 300"
         />
 
         {financialTotal > 0 && (

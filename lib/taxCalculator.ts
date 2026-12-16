@@ -136,11 +136,13 @@ export function calculateTax(input: UserInput): TaxResult {
 
   const localTax = incomeTax * 0.1;
   const totalTax = incomeTax + localTax;
-  const effectiveTaxRate = annualIncome > 0 ? (totalTax + financialIncomeTax) / (annualIncome + financialIncome) : 0;
-
   const nationalPension = Math.min(annualIncome * 0.045 / 12, 225000);
   const healthInsurance = Math.min(annualIncome * 0.03545 / 12, 250000);
   const employmentInsurance = annualIncome * 0.009 / 12;
+  // 실효부담율: 소득세·지방세 + 4대보험 + 금융소득세를 총소득으로 나눈 값
+  const annualInsurance = (nationalPension + healthInsurance + employmentInsurance) * 12;
+  const effectiveTaxRate = annualIncome + financialIncome > 0
+    ? (totalTax + annualInsurance + financialIncomeTax) / (annualIncome + financialIncome) : 0;
   const totalMonthlyDeductions = totalTax / 12 + nationalPension + healthInsurance + employmentInsurance;
   const netMonthlyIncome = input.monthlyIncome - totalMonthlyDeductions;
 
