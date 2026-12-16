@@ -6,6 +6,7 @@ import TaxSummary from '@/components/TaxSummary';
 import TaxStrategies from '@/components/TaxStrategies';
 import PensionPlan from '@/components/PensionPlan';
 import CashflowPanel from '@/components/CashflowPanel';
+import MonteCarloPanel from '@/components/MonteCarloPanel';
 import {
   UserInput,
   calculateTax,
@@ -30,6 +31,7 @@ const TABS = [
   { id: 'tax', label: '세금 분석', emoji: '💰' },
   { id: 'strategy', label: '절세 전략', emoji: '🎯' },
   { id: 'pension', label: '연금 설계', emoji: '🏗️' },
+  { id: 'montecarlo', label: '성공 확률', emoji: '🎲' },
   { id: 'cashflow', label: '현금흐름', emoji: '📈' },
 ] as const;
 
@@ -113,6 +115,9 @@ export default function Home() {
             )}
             {activeTab === 'pension' && (
               <PensionPlan strategy={pensionStrategy} input={input} />
+            )}
+            {activeTab === 'montecarlo' && (
+              <MonteCarloPanel input={input} strategy={pensionStrategy} />
             )}
             {activeTab === 'cashflow' && (
               <CashflowPanel
